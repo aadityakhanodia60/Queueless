@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A customer or business user in the system.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "The user's full name"
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The user's phone number (optional)"
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "format": "date",
+          "description": "User's date of birth"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "business"],
+          "description": "The role of the user"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the user was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the user was last updated"
+        }
+      },
+      "required": ["fullName", "phoneNumber", "role", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of users in the system"
+    }
+  }
+}
